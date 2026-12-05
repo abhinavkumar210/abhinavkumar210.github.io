@@ -142,7 +142,7 @@ h1 {
 
 /* About */
 .about p { max-width: 60ch; }
-.portrait { width: 100%; max-width: 220px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 24px; filter: grayscale(1); background: var(--paper-2); }
+.portrait { width: 100%; max-width: 220px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 24px; background: var(--paper-2); }
 
 /* Case studies ------------------------------------------------------- */
 .case-head { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(40px, 6vw, 72px); }
