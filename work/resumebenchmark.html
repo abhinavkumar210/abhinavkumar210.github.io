@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeBenchmark: matching resume evidence to job requirements · Abhinav Kumar</title>
+  <meta name="description" content="Case study: ranking resume evidence against job requirements, with a golden-set harness that makes accuracy comparable across releases.">
+  <meta property="og:title" content="ResumeBenchmark: matching resume evidence to job requirements">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23191814'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F3F0E8' text-anchor='middle'>a</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="frame head-inner">
+      <a class="name" href="../">Abhinav Kumar</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <header class="frame grid case-head">
+      <div class="label">
+        <p>Case study · Jan 2026 to present</p>
+        <p><a href="https://resumebenchmark.com">resumebenchmark.com</a></p>
+        <p><a href="https://github.com/abhinavkumar210/resume-benchmark-prototype">Public prototype</a></p>
+      </div>
+      <div class="col-main">
+        <h1>ResumeBenchmark: is the match actually&nbsp;right?</h1>
+        <p class="lede">
+          A product that matches the evidence in a resume to the requirements of a job. Every
+          part that uses a model is measured against a hand-labeled golden set, so a new release
+          can be compared with the last one instead of judged by feel.
+        </p>
+      </div>
+    </header>
+
+    <section class="frame grid case-section" aria-labelledby="s-problem">
+      <h2 id="s-problem" class="label">The problem</h2>
+      <div class="col-main prose">
+        <p>
+          Most resume scoring is a keyword count against a generic list. It can’t say
+          <em>which</em> line of a resume supports <em>which</em> requirement, so the score
+          can’t be checked, and nobody can tell whether a change made it better or worse.
+        </p>
+        <p>
+          I wanted every score to trace back to specific evidence, and every model-driven step to
+          have a number that can be compared across releases.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-approach">
+      <h2 id="s-approach" class="label">Approach</h2>
+      <div class="col-main prose">
+        <p>
+          The resume is broken into small, self-contained units. For each job requirement, the
+          units are ranked with hybrid scoring: the higher of dense cosine similarity and lexical
+          overlap. Taking the maximum lets a requirement be matched either by meaning or by the
+          exact term, whichever is stronger for that pair.
+        </p>
+        <p>
+          Extraction turns a resume into structured fields. Model output goes through schema
+          validation, input checks, PII controls and a claims audit.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-measure">
+      <h2 id="s-measure" class="label">How it’s measured</h2>
+      <div class="col-main">
+        <dl class="results">
+          <div><dt>Hit@1, 22 labeled queries</dt><dd>0.909</dd></div>
+          <div><dt>MRR, same queries</dt><dd>0.955</dd></div>
+          <div><dt>Extraction F1, 120 fields</dt><dd>91.7%</dd></div>
+        </dl>
+        <div class="prose">
+          <p>
+            <strong>Matching</strong> is scored on 22 hand-labeled queries, each pairing a
+            requirement with the resume unit that should rank first. Hit@1 is how often the
+            correct unit ranks first; MRR also gives credit when it ranks second or third.
+          </p>
+          <p>
+            <strong>Extraction</strong> is scored against a golden set field by field. Nested
+            output is flattened into leaf paths, and each one gets its own precision, recall and
+            F1, so a regression shows up in the specific field that broke instead of disappearing
+            into an average.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-proto">
+      <h2 id="s-proto" class="label">The public prototype</h2>
+      <div class="col-main prose">
+        <p>
+          The product code is private, but the
+          <a href="https://github.com/abhinavkumar210/resume-benchmark-prototype">deterministic prototype</a>
+          that came before it is public. It extracts shared priority terms from up to five job
+          descriptions, parses a resume into sections and bullets, and scores four things: job
+          alignment, signal strength, ATS readability and consistency. Every result is explainable
+          and identical on every run.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-limits">
+      <h2 id="s-limits" class="label">Limits</h2>
+      <div class="col-main prose">
+        <ul class="plain">
+          <li>22 labeled queries is a small set. The ranking numbers show direction and catch regressions; they aren’t a precise estimate of real-world accuracy.</li>
+          <li>The product is in active development, so these figures describe the current release, not a final result.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="frame grid case-next" aria-label="More work">
+      <p class="label">Next</p>
+      <p class="col-main"><a href="hiring-law-rag.html">Hiring-law RAG: finding the zero inside 0.844</a></p>
+    </nav>
+  </main>
+
+  <footer class="frame site-foot">
+    <span>© 2026 Abhinav Kumar</span>
+  </footer>
+</body>
+</html>

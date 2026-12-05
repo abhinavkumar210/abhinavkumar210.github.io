@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abhinav Kumar · Software engineer, AI systems</title>
-  <meta name="description" content="Abhinav Kumar is a software engineer with an M.S. in AI, building AI systems whose quality is measured rather than asserted.">
+  <meta name="description" content="Abhinav Kumar is a software engineer with an M.S. in AI, building AI systems whose quality is measured, not asserted.">
   <meta property="og:title" content="Abhinav Kumar · Software engineer, AI systems">
-  <meta property="og:description" content="AI systems whose quality is measured rather than asserted.">
+  <meta property="og:description" content="AI systems whose quality is measured, not asserted.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,18 +35,18 @@
     <section class="hero frame grid" aria-labelledby="thesis">
       <p class="label">Software engineer, AI systems<br>M.S. in AI, NJIT</p>
       <div class="col-main">
-        <h1 id="thesis">An overall score of 0.844 hid a capability that scored zero. I build systems that report&nbsp;both.</h1>
+        <h1 id="thesis">I build AI systems whose quality is measured, not&nbsp;asserted.</h1>
         <p class="lede">
-          I build AI systems whose quality is measured rather than asserted. At work I engineer
-          integrations that move marketplace orders into Microsoft Dynamics&nbsp;365. On my own
-          projects I write the evaluation harness before the model. Below are numbers from two of
-          them, before and after the change that was supposed to help, including what got worse.
+          On my last project, one overall score of 0.844 looked like a working system. Scored by
+          question type, the capability it was built for came out at zero. Catching that kind of
+          failure is the job. By day I’m an integration engineer at Ontel, moving Amazon and
+          Best&nbsp;Buy orders into Microsoft Dynamics&nbsp;365.
         </p>
       </div>
 
       <figure class="ledger col-main">
         <table>
-          <caption>Evaluation ledger</caption>
+          <caption>Evaluation ledger: before and after, including what got worse</caption>
           <thead>
             <tr>
               <th scope="col">Measure</th>
@@ -58,7 +58,7 @@
           <tbody>
             <tr class="group">
               <th colspan="4" scope="colgroup">
-                <a href="https://github.com/abhinavkumar210/hiring-law-rag">Hiring-law RAG</a>
+                <a href="work/hiring-law-rag.html">Hiring-law RAG</a>
                 <span>single-stage → two-stage retrieval, share of questions answered correctly</span>
               </th>
             </tr>
@@ -92,7 +92,7 @@
             </tr>
           </tbody>
         </table>
-        <figcaption>Regressions are marked in red. Every figure comes from the linked repository’s README and can be reproduced from its code.</figcaption>
+        <figcaption>Regressions are marked in red. Every figure comes from a public repository and can be reproduced from its code.</figcaption>
       </figure>
     </section>
 
@@ -102,124 +102,68 @@
       <div class="col-main projects">
         <article class="project">
           <p class="kind">Retrieval · evaluation · Sept 2026</p>
-          <h3><a href="https://github.com/abhinavkumar210/hiring-law-rag">Hiring-law RAG</a></h3>
+          <h3><a href="work/hiring-law-rag.html">Hiring-law RAG</a></h3>
           <p>
-            Does a hiring tool pass New York City’s bias audit? Answering that needs a 2023 city
-            law and a 1978 federal rule (the four-fifths rule) that share almost no vocabulary
-            and never cite each other. Plain vector search finds the law, answers confidently,
-            and leaves out the threshold that decides the answer.
+            Does a hiring tool pass New York City’s bias audit? The answer depends on a 1978
+            federal rule that the 2023 city law never cites, and plain vector search never finds
+            it. The case study covers how per-category scoring exposed that, the two-stage fix
+            and what it cost, and the failures I only found by measuring.
           </p>
-          <p>
-            Scoring 32 hand-labeled questions by category exposed it: 0.844 overall, 0.000 on
-            cross-document questions. The target provision sat at rank 28. Two-stage retrieval,
-            with slots reserved for other jurisdictions and sources, fixed it at a measured cost to
-            single-hop questions. Output guarantees are type invariants, not prompt instructions:
-            no uncited answers, no undisclosed withdrawn guidance, and legal advice is refused
-            before retrieval runs.
-          </p>
-          <p class="meta">8 architecture decision records, 2 of them hypotheses that measurement refuted · CI fails on retrieval regression</p>
+          <p class="more"><a href="work/hiring-law-rag.html">Read the case study</a> · <a href="https://github.com/abhinavkumar210/hiring-law-rag">Code</a></p>
         </article>
 
         <article class="project">
           <p class="kind">Ranking · extraction · Jan 2026 to present</p>
-          <h3><a href="https://resumebenchmark.com">ResumeBenchmark</a></h3>
+          <h3><a href="work/resumebenchmark.html">ResumeBenchmark</a></h3>
           <p>
-            Matches evidence in a resume to the requirements of a job. Each requirement ranks
-            small, self-contained units of the resume using hybrid scoring: the higher of dense
-            cosine similarity and lexical overlap.
+            Matches the evidence in a resume to the requirements of a job, and measures whether
+            the match is right: Hit@1 0.909 on 22 labeled queries, and 91.7% extraction F1 across
+            120 golden-set fields.
           </p>
-          <dl class="results">
-            <div><dt>Hit@1</dt><dd>0.909</dd></div>
-            <div><dt>MRR</dt><dd>0.955</dd></div>
-            <div><dt>Extraction F1</dt><dd>91.7%</dd></div>
-          </dl>
-          <p class="note">Ranking measured on 22 labeled queries. Extraction scored per field (precision, recall and F1) across 120 fields of a golden set, so accuracy can be compared release to release.</p>
-          <p>
-            Model output goes through schema validation, input checks, PII controls and a claims
-            audit before anyone sees it. The
-            <a href="https://github.com/abhinavkumar210/resume-benchmark-prototype">deterministic prototype</a>
-            is public.
-          </p>
+          <p class="more"><a href="work/resumebenchmark.html">Read the case study</a> · <a href="https://resumebenchmark.com">resumebenchmark.com</a></p>
         </article>
 
-        <article class="project">
-          <p class="kind">NLP · transformers</p>
-          <h3><a href="https://github.com/abhinavkumar210/nlp-sentiment-analysis-distilbert">Three-class review sentiment</a></h3>
-          <p>
-            Negative, neutral or positive, on Amazon Fine Food reviews. Positive reviews make up
-            most of the test set, so accuracy flatters any model that leans positive. I reported
-            macro-F1 instead. DistilBERT raised it while accuracy fell slightly, and neutral reviews
-            remain the hard case (F1 0.48).
-          </p>
-          <p class="meta">PyTorch · Hugging Face Transformers · scikit-learn · trained on CPU</p>
-        </article>
+        <p class="also">
+          Also: <a href="https://github.com/abhinavkumar210/nlp-sentiment-analysis-distilbert">three-class review sentiment</a>,
+          comparing fine-tuned DistilBERT with a TF-IDF baseline and reporting macro-F1, because
+          accuracy rewards a model for leaning positive.
+        </p>
       </div>
     </section>
 
     <section id="experience" class="frame grid section" aria-labelledby="experience-title">
       <h2 id="experience-title" class="label">Experience</h2>
-      <div class="col-main jobs">
-        <article class="job">
-          <header>
-            <h3>Integration Engineer <span>(IT Analyst)</span></h3>
-            <p class="where">Ontel Products Corp. · Fairfield, NJ</p>
+      <div class="col-main">
+        <ol class="roles">
+          <li>
             <p class="when">June 2023 to present</p>
-          </header>
-          <ul>
-            <li>Route Amazon and Best Buy orders into Microsoft Dynamics&nbsp;365, contributing FastAPI connector services with validation, mapping and transformation engines.</li>
-            <li>Contributed to the Azure Service Bus reliability design that keeps orders from being dropped or duplicated: idempotent processing, delayed retries, dead-letter routing, and raw payloads archived for replay.</li>
-            <li>Implemented Best Buy Marketplace (Mirakl) order receiving: per-record outbound HTTP push, D365 request envelopes, API paging, price mapping and automated tests.</li>
-            <li>Restored Docker and GitHub Actions CI/CD to green and added a smoke suite that gates deployment on login, database and service health, with manual approval for production.</li>
-            <li>Instrumented monitoring and alerting with Prometheus, Grafana, Loki and Alertmanager, and own root-cause investigation and incident response across Linux environments.</li>
-          </ul>
-        </article>
-        <article class="job">
-          <header>
-            <h3>Software Engineer</h3>
-            <p class="where">Codetown Technologies · Remote</p>
+            <h3>Integration Engineer <span>(IT Analyst)</span>, Ontel Products Corp.</h3>
+            <p>Integration engineering on a production marketplace-to-ERP platform on Azure: FastAPI connectors, Service Bus reliability, CI/CD deployment gates and monitoring.</p>
+          </li>
+          <li>
             <p class="when">Sept 2022 to June 2023</p>
-          </header>
-          <ul>
-            <li>Built React and Node.js applications on REST APIs, shipping user-facing features and fixing defects across the stack.</li>
-          </ul>
-        </article>
-        <article class="job">
-          <header>
-            <h3>Network Administrator Intern</h3>
-            <p class="where">Spruce Technology Inc. · Clifton, NJ</p>
+            <h3>Software Engineer, Codetown Technologies</h3>
+            <p>React and Node.js applications on REST APIs.</p>
+          </li>
+          <li>
             <p class="when">May to Aug 2022</p>
-          </header>
-          <ul>
-            <li>Administered user access in Azure Active Directory to support system imaging and deployment automation.</li>
-          </ul>
-        </article>
+            <h3>Network Administrator Intern, Spruce Technology Inc.</h3>
+            <p>User access in Azure Active Directory for imaging and deployment automation.</p>
+          </li>
+        </ol>
+        <p class="also">Full details are in my <a href="assets/Abhinav_Kumar_Resume.pdf">resume (PDF)</a>.</p>
       </div>
     </section>
 
     <section id="about" class="frame grid section" aria-labelledby="about-title">
       <h2 id="about-title" class="label">About</h2>
       <div class="col-main about">
-        <!-- Optional portrait (e.g. made in Higgsfield): save as assets/img/portrait.jpg and uncomment.
-        <img class="portrait" src="assets/img/portrait.jpg" alt="Abhinav Kumar" width="160" height="200"> -->
-        <div class="about-text">
-          <p>
-            I studied at the New Jersey Institute of Technology: an M.S. in Artificial
-            Intelligence (Dec 2025, GPA 3.7) after a B.E.T. in Electrical and Computer Engineering
-            (Dec 2024, GPA 3.8, Dean’s List). I hold Anthropic’s Claude 101 and AI Fluency
-            certifications.
-          </p>
-          <p>
-            My work sits where AI meets production plumbing. A retrieval system is only as good as
-            the evidence that it works, and an order pipeline is only as good as what happens on the
-            retry. I’m based in Newark, NJ, and I’m a U.S. citizen.
-          </p>
-        </div>
-        <dl class="toolkit">
-          <div><dt>AI and ML</dt><dd>LLM APIs (Claude, OpenAI), embedding retrieval, sentence-transformers, hybrid dense-lexical ranking, evaluation harnesses, guardrails, PyTorch, Transformers</dd></div>
-          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Bash, PowerShell</dd></div>
-          <div><dt>Backend and data</dt><dd>FastAPI, PostgreSQL, Redis, Azure Service Bus, Microsoft Dynamics&nbsp;365, Pandas, NumPy, Next.js, React, Node.js</dd></div>
-          <div><dt>Infrastructure</dt><dd>Docker, GitHub Actions, NGINX, Linux, Azure, Prometheus, Grafana, Loki</dd></div>
-        </dl>
+        <img class="portrait" src="assets/img/portrait.jpg" alt="Portrait of Abhinav Kumar" width="320" height="400" loading="lazy" onerror="this.remove()">
+        <p>
+          M.S. in Artificial Intelligence (Dec 2025) and B.E.T. in Electrical and Computer
+          Engineering (Dec 2024), both from the New Jersey Institute of Technology. Anthropic
+          Claude 101 and AI Fluency certified. Based in Newark, NJ; U.S. citizen.
+        </p>
       </div>
     </section>
 

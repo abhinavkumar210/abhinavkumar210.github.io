@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiring-law RAG: finding the zero inside 0.844 · Abhinav Kumar</title>
+  <meta name="description" content="Case study: citation-grounded retrieval over US employment law, and what scoring by question type revealed.">
+  <meta property="og:title" content="Hiring-law RAG: finding the zero inside 0.844">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23191814'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F3F0E8' text-anchor='middle'>a</text></svg>">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="frame head-inner">
+      <a class="name" href="../">Abhinav Kumar</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#about">About</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <header class="frame grid case-head">
+      <div class="label">
+        <p>Case study · Sept 2026</p>
+        <p><a href="https://github.com/abhinavkumar210/hiring-law-rag">Code on GitHub</a></p>
+      </div>
+      <div class="col-main">
+        <h1>Hiring-law RAG: finding the zero inside&nbsp;0.844</h1>
+        <p class="lede">
+          Citation-grounded retrieval over US employment-discrimination regulations and
+          AI-hiring rules. It reports what published regulations say, with citations, and
+          refuses to give legal advice. The interesting part is how I know it works.
+        </p>
+      </div>
+    </header>
+
+    <section class="frame grid case-section" aria-labelledby="s-problem">
+      <h2 id="s-problem" class="label">The problem</h2>
+      <div class="col-main prose">
+        <p>
+          New York City’s Local Law 144 requires employers that use an automated hiring tool
+          to run an annual bias audit, which computes an <em>impact ratio</em>. The law never
+          says what ratio is acceptable.
+        </p>
+        <p>
+          That threshold is the four-fifths rule: a group’s selection rate below 80% of the
+          highest group’s rate is evidence of adverse impact. It lives in
+          <a href="https://www.ecfr.gov/current/title-29/part-1607">29 CFR 1607.4(D)</a>,
+          published in 1978. The 2023 city law doesn’t cite it.
+        </p>
+        <p>
+          So “does my hiring tool pass the NYC bias audit?” needs two documents written 45
+          years apart, sharing almost no vocabulary, with no citation between them. Plain
+          vector search retrieves the 2023 law, answers confidently, and leaves out the
+          number that decides the answer.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-measure">
+      <h2 id="s-measure" class="label">How it’s measured</h2>
+      <div class="col-main prose">
+        <p>
+          I wrote 32 golden questions by hand, each tagged with the capability it tests:
+          single-hop lookups, cross-document questions like the one above, jurisdiction (EEOC
+          and OFCCP rules can both apply to one employer), status-sensitive questions
+          (withdrawn guidance must be flagged, not quoted as current), and questions the
+          system must refuse or decline as out of scope.
+        </p>
+        <p>
+          Scores are reported per type, because an average hides exactly the failures that
+          matter. Results are compared against a committed baseline, and any metric that drops
+          more than two points fails CI the way a broken test does. I chose a labeled set
+          over an LLM judge: a judge adds a non-deterministic, unversioned dependency to the one
+          component that exists to be a stable reference, and it measures phrasing when the real
+          failures here are retrieval failures.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-result">
+      <h2 id="s-result" class="label">What the first run showed</h2>
+      <div class="col-main">
+        <div class="prose">
+          <p>
+            Overall, 0.844: on its own, that reads as a working system. Broken down by type,
+            the capability the corpus was chosen to test scored zero.
+          </p>
+        </div>
+        <figure class="ledger">
+          <table>
+            <caption>Share of questions answered correctly, k=5</caption>
+            <thead>
+              <tr>
+                <th scope="col">Question type</th>
+                <th scope="col" class="num">Single-stage</th>
+                <th scope="col" class="num">Two-stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Cross-document <span class="n">n=2</span></th><td class="num down">0.000</td><td class="num">1.000</td></tr>
+              <tr><th scope="row">Jurisdiction <span class="n">n=3</span></th><td class="num">0.667</td><td class="num">1.000</td></tr>
+              <tr><th scope="row">Status-sensitive <span class="n">n=2</span></th><td class="num">0.500</td><td class="num">1.000</td></tr>
+              <tr><th scope="row">Single-hop <span class="n">n=21</span></th><td class="num">0.952</td><td class="num down">0.905</td></tr>
+              <tr><th scope="row">Refusal <span class="n">n=2</span></th><td class="num">1.000</td><td class="num">1.000</td></tr>
+              <tr><th scope="row">Out of scope <span class="n">n=2</span></th><td class="num">1.000</td><td class="num">1.000</td></tr>
+              <tr class="total"><th scope="row">All questions <span class="n">n=32</span></th><td class="num">0.844</td><td class="num">0.938</td></tr>
+              <tr><th scope="row">Recall@k</th><td class="num">0.857</td><td class="num">0.929</td></tr>
+            </tbody>
+          </table>
+          <figcaption>gte-modernbert-base embeddings, 754 chunks. The cross-document zero and the single-hop drop are marked in red. Reproduce both columns with <code>python src/eval/harness.py -k 5</code> and <code>--no-multihop</code>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-fix">
+      <h2 id="s-fix" class="label">The fix, and what it cost</h2>
+      <div class="col-main prose">
+        <p>
+          The answer wasn’t missing from the index. For “Where does the 80 percent benchmark
+          used in NYC bias audits come from?”, 29 CFR 1607.4(D) sat at <strong>rank 28</strong>,
+          because the whole top 20 was NYC documents. The query speaks 2023 vocabulary (“bias
+          audit”, “impact ratio”); the answer is written in 1978 vocabulary (“selection rate”,
+          “adverse impact”). Using a retrieved NYC chunk as its own query put the federal rule
+          at rank 3.
+        </p>
+        <p>
+          So retrieval runs in two stages. Stage one answers the question as asked. Stage two
+          takes the best results and searches for related material elsewhere in the corpus,
+          with two of the five slots reserved for what it finds. Reserved, not merged by
+          score: a second-hop hit almost always scores lower than a good direct hit, so a
+          merged list would never surface it.
+        </p>
+        <p>
+          I found by measuring that this needs two exclusions, not one. Excluding the same
+          <em>source</em> fixed jurisdiction and status questions but left cross-document at
+          zero, because two NYC sources describe the same regime and the hop went sideways.
+          Excluding the same <em>jurisdiction</em> fixed cross-document but couldn’t connect two
+          federal documents. One reserved slot for each fixed all three.
+        </p>
+        <p>
+          The cost is stated, not hidden: <strong>single-hop dropped from 0.952 to 0.905</strong>.
+          Two questions lost their correct citation at rank 4 or 5 to a reserved slot, and
+          each query now costs up to five embedding passes instead of one. I accepted the trade
+          because compliance questions usually span a local rule and the federal regulation
+          beneath it, and a confidently incomplete answer is the more damaging failure.
+        </p>
+        <p class="aside">
+          Rejected: per-source diversity caps (still never reach rank 28), BM25 hybrid
+          (“80 percent” vs. “eighty percent”; “impact ratio” never appears in the 1978 rule),
+          hand-curated cross-references (don’t generalize), and simply raising k (pushes the
+          selection problem onto the reader).
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-failures">
+      <h2 id="s-failures" class="label">Failures I found by measuring</h2>
+      <div class="col-main prose">
+        <ol class="findings">
+          <li>
+            <h3>The parser silently under-segmented a third of the corpus.</h3>
+            <p>1978-era regulations number subsections <code>A.</code> <code>B.</code>; modern ones use <code>(a)</code> <code>(b)</code>. The first parser knew only one convention and collapsed 29 CFR 1630 from 514 paragraphs into 16. Nothing errored. Fixing it took the corpus from 335 units to 760, and the largest chunk from about 5,100 tokens to about 1,700.</p>
+          </li>
+          <li>
+            <h3>PDF extraction corrupted the most important term.</h3>
+            <p>The PDF library emitted a NUL byte where the f-ligature should be: “four-fi␀hs” appeared 19 times in the one federal document about applying the four-fifths rule to AI. It would never have matched a query about the four-fifths rule. The repair uses a context table that reports what it can’t resolve instead of guessing.</p>
+          </li>
+          <li>
+            <h3>The harness measured the wrong layer.</h3>
+            <p>Both refusal questions first scored as failures, because the harness called the search index directly while legal-advice refusals happen earlier, in the answer composer. The system was right and the measurement was wrong. Now the API and the harness exercise the same path.</p>
+          </li>
+          <li>
+            <h3>A hypothesis that measurement half refuted.</h3>
+            <p>Two regulations (29 CFR 1607 and 41 CFR 60-3) are 99.6% textually identical. Embedding each chunk’s citation was supposed to separate them; it only moved similarity from 1.00 to 0.95. The real answer was that both apply to a federal contractor, so identical text is now one chunk carrying both citations.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-guard">
+      <h2 id="s-guard" class="label">Guarantees in code, not prompts</h2>
+      <div class="col-main prose">
+        <p>
+          “Always cite your sources” in a prompt is a request. Here the answer type’s
+          constructor raises an error if an answer has no citations, if a refusal carries
+          citations, or if a withdrawn source appears without a disclosure. Legal-advice
+          questions are refused by pattern before retrieval runs, and questions below a
+          calibrated similarity threshold are declined. No code path returns an uncited
+          answer, including one written later by someone who never read the design notes.
+        </p>
+        <p>
+          A script breaks things on purpose (reintroduces the ligature corruption, strips the
+          withdrawn flag, disables deduplication) and prints what happens, so the resilience
+          can be shown, not just claimed.
+        </p>
+      </div>
+    </section>
+
+    <section class="frame grid case-section" aria-labelledby="s-limits">
+      <h2 id="s-limits" class="label">Limits</h2>
+      <div class="col-main prose">
+        <ul class="plain">
+          <li>The test set is small: 32 questions, with only 2 or 3 in some categories. Every score on this page carries its <em>n</em> for that reason.</li>
+          <li>Jurisdictions cover NYC, Colorado and federal rules only. Illinois couldn’t be ingested without disabling certificate checks, which I wouldn’t do for a legal corpus, so it’s recorded as unresolved rather than dropped quietly.</li>
+          <li>No case law, by choice: the key case is in active litigation, so the ground truth would drift under the golden set.</li>
+          <li>About 10 seconds per question on CPU. Real load would need caching or a GPU.</li>
+        </ul>
+        <p class="aside">Eight architecture decision records in the repository cover every non-obvious choice, what was rejected and why. Two of them record hypotheses that measurement refuted.</p>
+      </div>
+    </section>
+
+    <nav class="frame grid case-next" aria-label="More work">
+      <p class="label">Next</p>
+      <p class="col-main"><a href="resumebenchmark.html">ResumeBenchmark: matching resume evidence to job requirements</a></p>
+    </nav>
+  </main>
+
+  <footer class="frame site-foot">
+    <span>© 2026 Abhinav Kumar</span>
+  </footer>
+</body>
+</html>
