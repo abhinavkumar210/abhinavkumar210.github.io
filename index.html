@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abhinav Kumar · Machine learning engineer</title>
-  <meta name="description" content="Abhinav Kumar builds machine-learning systems that report their failures: retrieval, NLP and evaluation harnesses.">
-  <meta property="og:title" content="Abhinav Kumar · Machine learning engineer">
-  <meta property="og:description" content="ML systems that report their failures, not just their averages.">
+  <title>Abhinav Kumar · Software engineer, AI systems</title>
+  <meta name="description" content="Abhinav Kumar is a software engineer with an M.S. in AI, building AI systems whose quality is measured rather than asserted.">
+  <meta property="og:title" content="Abhinav Kumar · Software engineer, AI systems">
+  <meta property="og:description" content="AI systems whose quality is measured rather than asserted.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,7 @@
       <nav aria-label="Main">
         <ul>
           <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -32,13 +33,14 @@
 
   <main id="main">
     <section class="hero frame grid" aria-labelledby="thesis">
-      <p class="label">Machine learning engineer<br>MS in AI, NJIT</p>
+      <p class="label">Software engineer, AI systems<br>M.S. in AI, NJIT</p>
       <div class="col-main">
         <h1 id="thesis">An overall score of 0.844 hid a capability that scored zero. I build systems that report&nbsp;both.</h1>
         <p class="lede">
-          I work on retrieval, NLP and deep learning, and I write the evaluation harness before
-          the model. Below are numbers from my own projects, before and after the change that
-          was supposed to help, including what got worse.
+          I build AI systems whose quality is measured rather than asserted. At work I engineer
+          integrations that move marketplace orders into Microsoft Dynamics&nbsp;365. On my own
+          projects I write the evaluation harness before the model. Below are numbers from two of
+          them, before and after the change that was supposed to help, including what got worse.
         </p>
       </div>
 
@@ -99,7 +101,7 @@
 
       <div class="col-main projects">
         <article class="project">
-          <p class="kind">Retrieval · evaluation</p>
+          <p class="kind">Retrieval · evaluation · Sept 2026</p>
           <h3><a href="https://github.com/abhinavkumar210/hiring-law-rag">Hiring-law RAG</a></h3>
           <p>
             Does a hiring tool pass New York City’s bias audit? Answering that needs a 2023 city
@@ -108,25 +110,35 @@
             and leaves out the threshold that decides the answer.
           </p>
           <p>
-            I built a 32-question golden set scored per question type, a two-stage retrieval fix,
-            and a CI check that fails the build if any metric drops more than two points. The system
-            cites regulations and declines to give legal advice.
+            Scoring 32 hand-labeled questions by category exposed it: 0.844 overall, 0.000 on
+            cross-document questions. The target provision sat at rank 28. Two-stage retrieval,
+            with slots reserved for other jurisdictions and sources, fixed it at a measured cost to
+            single-hop questions. Output guarantees are type invariants, not prompt instructions:
+            no uncited answers, no undisclosed withdrawn guidance, and legal advice is refused
+            before retrieval runs.
           </p>
-          <p class="meta">Python · gte-modernbert-base embeddings · eCFR API · written decision records</p>
+          <p class="meta">8 architecture decision records, 2 of them hypotheses that measurement refuted · CI fails on retrieval regression</p>
         </article>
 
         <article class="project">
-          <p class="kind">Scoring · NLP</p>
-          <h3><a href="https://github.com/abhinavkumar210/resume-benchmark-prototype">Resume Benchmark</a></h3>
+          <p class="kind">Ranking · extraction · Jan 2026 to present</p>
+          <h3><a href="https://resumebenchmark.com">ResumeBenchmark</a></h3>
           <p>
-            A scoring engine that compares a resume against up to five job descriptions, using
-            terms extracted from the jobs rather than a generic keyword list. It scores job
-            alignment, signal strength, ATS readability and consistency, and every score traces back
-            to a specific bullet in the resume.
+            Matches evidence in a resume to the requirements of a job. Each requirement ranks
+            small, self-contained units of the resume using hybrid scoring: the higher of dense
+            cosine similarity and lexical overlap.
           </p>
+          <dl class="results">
+            <div><dt>Hit@1</dt><dd>0.909</dd></div>
+            <div><dt>MRR</dt><dd>0.955</dd></div>
+            <div><dt>Extraction F1</dt><dd>91.7%</dd></div>
+          </dl>
+          <p class="note">Ranking measured on 22 labeled queries. Extraction scored per field (precision, recall and F1) across 120 fields of a golden set, so accuracy can be compared release to release.</p>
           <p>
-            This public prototype is deterministic by design. An AI-assisted version is in development
-            in a private repository.
+            Model output goes through schema validation, input checks, PII controls and a claims
+            audit before anyone sees it. The
+            <a href="https://github.com/abhinavkumar210/resume-benchmark-prototype">deterministic prototype</a>
+            is public.
           </p>
         </article>
 
@@ -144,35 +156,82 @@
       </div>
     </section>
 
+    <section id="experience" class="frame grid section" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="label">Experience</h2>
+      <div class="col-main jobs">
+        <article class="job">
+          <header>
+            <h3>Integration Engineer <span>(IT Analyst)</span></h3>
+            <p class="where">Ontel Products Corp. · Fairfield, NJ</p>
+            <p class="when">June 2023 to present</p>
+          </header>
+          <ul>
+            <li>Route Amazon and Best Buy orders into Microsoft Dynamics&nbsp;365, contributing FastAPI connector services with validation, mapping and transformation engines.</li>
+            <li>Contributed to the Azure Service Bus reliability design that keeps orders from being dropped or duplicated: idempotent processing, delayed retries, dead-letter routing, and raw payloads archived for replay.</li>
+            <li>Implemented Best Buy Marketplace (Mirakl) order receiving: per-record outbound HTTP push, D365 request envelopes, API paging, price mapping and automated tests.</li>
+            <li>Restored Docker and GitHub Actions CI/CD to green and added a smoke suite that gates deployment on login, database and service health, with manual approval for production.</li>
+            <li>Instrumented monitoring and alerting with Prometheus, Grafana, Loki and Alertmanager, and own root-cause investigation and incident response across Linux environments.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <header>
+            <h3>Software Engineer</h3>
+            <p class="where">Codetown Technologies · Remote</p>
+            <p class="when">Sept 2022 to June 2023</p>
+          </header>
+          <ul>
+            <li>Built React and Node.js applications on REST APIs, shipping user-facing features and fixing defects across the stack.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <header>
+            <h3>Network Administrator Intern</h3>
+            <p class="where">Spruce Technology Inc. · Clifton, NJ</p>
+            <p class="when">May to Aug 2022</p>
+          </header>
+          <ul>
+            <li>Administered user access in Azure Active Directory to support system imaging and deployment automation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section id="about" class="frame grid section" aria-labelledby="about-title">
       <h2 id="about-title" class="label">About</h2>
       <div class="col-main about">
         <!-- Optional portrait (e.g. made in Higgsfield): save as assets/img/portrait.jpg and uncomment.
         <img class="portrait" src="assets/img/portrait.jpg" alt="Abhinav Kumar" width="160" height="200"> -->
-        <p>
-          I have a master’s in Artificial Intelligence from NJIT. My interests run across machine
-          learning, computer vision and reinforcement learning. What connects my work is a
-          habit: decide how you will know it worked before you build it, and report results
-          by case, not only as an average.
-        </p>
-        <p>
-          Day to day I work in Python with PyTorch, TensorFlow, scikit-learn, Pandas, NumPy and
-          SQL, on Linux with Git and Docker.
-        </p>
+        <div class="about-text">
+          <p>
+            I studied at the New Jersey Institute of Technology: an M.S. in Artificial
+            Intelligence (Dec 2025, GPA 3.7) after a B.E.T. in Electrical and Computer Engineering
+            (Dec 2024, GPA 3.8, Dean’s List). I hold Anthropic’s Claude 101 and AI Fluency
+            certifications.
+          </p>
+          <p>
+            My work sits where AI meets production plumbing. A retrieval system is only as good as
+            the evidence that it works, and an order pipeline is only as good as what happens on the
+            retry. I’m based in Newark, NJ, and I’m a U.S. citizen.
+          </p>
+        </div>
+        <dl class="toolkit">
+          <div><dt>AI and ML</dt><dd>LLM APIs (Claude, OpenAI), embedding retrieval, sentence-transformers, hybrid dense-lexical ranking, evaluation harnesses, guardrails, PyTorch, Transformers</dd></div>
+          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Bash, PowerShell</dd></div>
+          <div><dt>Backend and data</dt><dd>FastAPI, PostgreSQL, Redis, Azure Service Bus, Microsoft Dynamics&nbsp;365, Pandas, NumPy, Next.js, React, Node.js</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, GitHub Actions, NGINX, Linux, Azure, Prometheus, Grafana, Loki</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="contact" class="frame grid section contact" aria-labelledby="contact-title">
       <h2 id="contact-title" class="label">Contact</h2>
       <div class="col-main">
-        <p class="contact-line">I’m looking for machine learning engineering roles.</p>
+        <p class="contact-line">I’m looking for software engineering roles building AI systems.</p>
         <ul class="links">
+          <li><a href="mailto:ark.msgme@gmail.com">ark.msgme@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/abhinav-kumar-61a3ba186/">LinkedIn</a></li>
           <li><a href="https://github.com/abhinavkumar210">GitHub</a></li>
-          <!-- Add when ready:
-          <li><a href="mailto:you@example.com">Email</a></li>
-          <li><a href="assets/Abhinav_Kumar_Resume.pdf">Resume (PDF)</a></li>
-          -->
+          <li><a href="assets/Abhinav_Kumar_Resume.pdf">Resume (PDF, 1 page)</a></li>
         </ul>
       </div>
     </section>

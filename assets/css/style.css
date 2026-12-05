@@ -58,7 +58,7 @@ p { margin: 0 0 1em; }
 
 /* Header ------------------------------------------------------------ */
 .site-head { border-bottom: 1px solid var(--ink); }
-.head-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.head-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 16px; min-height: 64px; padding-block: 6px; }
 .name {
   font: 500 1.125rem/1 var(--display);
   text-decoration: none;
@@ -66,7 +66,7 @@ p { margin: 0 0 1em; }
 }
 .site-head ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .site-head nav a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
   font-size: .9375rem; text-decoration: none; color: var(--ink-2);
 }
 .site-head nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -118,7 +118,30 @@ h1 {
 .project p { max-width: 62ch; }
 .project .meta { font: 400 var(--t-small)/1.5 var(--mono); color: var(--ink-2); margin: 18px 0 0; }
 
+/* Results (sourced figures inside a project) */
+.results { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 22px 0 10px; padding: 14px 0; border-block: 1px solid var(--rule); }
+.results div { display: flex; flex-direction: column-reverse; }
+.results dt { font-size: var(--t-small); color: var(--ink-2); }
+.results dd { margin: 0; font: 500 1.5rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.project .note { font-size: var(--t-small); color: var(--ink-2); max-width: 60ch; margin-bottom: 18px; }
+
+/* Experience */
+.job { padding: 8px 0 32px; }
+.job + .job { border-top: 1px solid var(--rule); padding-top: 28px; }
+.job h3 { font: 400 1.375rem/1.25 var(--display); margin: 0 0 6px; }
+.job h3 span { color: var(--ink-2); }
+.job .where { margin: 0; }
+.job .when { margin: 2px 0 14px; font: 400 var(--t-small)/1.5 var(--mono); color: var(--ink-2); }
+.job ul { margin: 0; padding-left: 1.1em; max-width: 66ch; }
+.job li { margin-bottom: .5em; }
+.job li::marker { color: var(--ink-2); }
+
+/* About */
 .about p { max-width: 60ch; }
+.toolkit { margin: 28px 0 0; border-top: 1px solid var(--rule); }
+.toolkit div { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.toolkit dt { font: 500 var(--t-small)/1.5 var(--mono); color: var(--ink-2); margin-bottom: 2px; }
+.toolkit dd { margin: 0; font-size: .9375rem; max-width: 70ch; }
 .portrait { width: 160px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 24px; filter: grayscale(1); }
 
 .contact-line { font: 400 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem)/1.2 var(--display); max-width: 24ch; margin-bottom: 20px; }
@@ -145,10 +168,19 @@ h1 {
   .hero .label { padding-top: .9em; }
   .hero .ledger { grid-column: 4 / span 8; }
   .section .label { margin-top: 6px; }
-  .about { columns: 2; column-gap: var(--gutter); }
-  .about p { break-inside: avoid; }
+  .about-text { columns: 2; column-gap: var(--gutter); }
+  .about-text p { break-inside: avoid; }
+  .toolkit div { display: grid; grid-template-columns: 180px 1fr; gap: var(--gutter); }
+  .job header { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+  .job h3, .job .where { grid-column: 1; }
+  .job .when { grid-column: 2; grid-row: 1; margin-top: .45em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* Phones: nav wraps under the name; align link text with it */
+@media (max-width: 559px) {
+  .site-head nav { margin-left: -8px; }
 }
